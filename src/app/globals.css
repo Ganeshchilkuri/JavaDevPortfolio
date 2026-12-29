@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@theme {
+  --text-display: clamp(2.875rem, 1.35rem + 6.4vw, 6.75rem);
+  --text-display--line-height: 0.94;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 500;
+
+  --text-title: clamp(2.125rem, 1.4rem + 3vw, 3.75rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.035em;
+  --text-title--font-weight: 500;
+
+  --text-section: clamp(1.875rem, 1.45rem + 1.7vw, 2.75rem);
+  --text-section--line-height: 1.08;
+  --text-section--letter-spacing: -0.03em;
+  --text-section--font-weight: 500;
+
+  --text-lead: clamp(1.25rem, 1.05rem + 0.85vw, 1.75rem);
+  --text-lead--line-height: 1.4;
+  --text-lead--letter-spacing: -0.015em;
+}
+
+:root {
+  --background: #0a0c11;
+  --foreground: #eceae5;
+  --card: #10131a;
+  --card-foreground: var(--foreground);
+  --popover: #10131a;
+  --popover-foreground: var(--foreground);
+  --primary: var(--signal);
+  --primary-foreground: #171006;
+  --secondary: #181c25;
+  --secondary-foreground: var(--foreground);
+  --muted: #181c25;
+  --muted-foreground: #a3a9b5;
+  --accent: #1c212b;
+  --accent-foreground: var(--foreground);
+  --destructive: #ff9a86;
+  --border: #242a36;
+  --line: #4a5367;
+  --input: #5d667b;
+  --ring: var(--signal);
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply bg-background font-sans;
+    color-scheme: dark;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply min-h-dvh bg-background text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility page {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
+
+  &:hover {
+    text-decoration-color: var(--signal);
+  }
+}
+
+@layer components {
+  .site-header {
+    background: color-mix(in oklab, var(--background) 84%, transparent);
+    border-color: var(--border);
+    backdrop-filter: blur(14px);
+  }
+
+  .hero-globe {
+    width: 40rem;
+    left: 50%;
+    bottom: -25rem;
+    translate: -38% 0;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 14%,
+      black 45%,
+      transparent 62%
+    );
+
+    @media (width >= 48rem) {
+      width: 54rem;
+      left: auto;
+      right: -17rem;
+      bottom: auto;
+      top: 50%;
+      translate: 0 -44%;
+      mask-image: none;
+    }
+
+    @media (width >= 80rem) {
+      width: 68rem;
+      right: max(-20rem, calc(50vw - 58rem));
+    }
+  }
+
+  .packet {
+    stroke-dasharray: 1.4 98.6;
+    stroke-dashoffset: 1.4;
+    opacity: 0;
+  }
+}
+
+@keyframes header-settle {
+  from {
+    background: transparent;
+    border-color: transparent;
+    backdrop-filter: blur(0);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.75rem;
+  }
+}
+
+@keyframes grow-line {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes packet {
+  0% {
+    stroke-dashoffset: 1.4;
+    opacity: 0;
+  }
+  4%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    stroke-dashoffset: -98.6;
+    opacity: 0;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hop {
+  30% {
+    translate: 0 -0.55rem;
+  }
+  60% {
+    translate: 0 0;
+  }
+  78% {
+    translate: 0 -0.2rem;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-settle linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 6rem;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .packet {
+    animation: packet 6s linear infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 13rem;
+    }
+
+    .grow-line {
+      transform-origin: top;
+      animation: grow-line linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 55%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 1ms !important;
+  }
+}
