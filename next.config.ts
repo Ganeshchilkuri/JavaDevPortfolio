@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { site } from "./src/site.config";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -23,6 +24,15 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+      {
+        source: "/resume.pdf",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: `inline; filename="${site.resumeFileName}"`,
           },
         ],
       },

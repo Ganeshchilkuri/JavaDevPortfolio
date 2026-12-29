@@ -1,5 +1,7 @@
 # Ganesh Chilkuri: developer portfolio
 
+**Live site:** https://ganesh-chilkuri.vercel.app
+
 A static portfolio site with a home page and one page per case study.
 
 **Stack:** Next.js 16 (App Router), TypeScript, Tailwind CSS 4, shadcn/ui, Three.js through React Three Fiber and drei. It deploys to Vercel's free tier.
@@ -81,32 +83,18 @@ All of them are optional. For local use, copy `.env.example` to `.env.local`.
 
 These values are read at build time. After changing one, deploy again.
 
-## Deploy to Vercel
+## Deploy
 
-### From GitHub
+The site is live at https://ganesh-chilkuri.vercel.app, from the Vercel project `ganesh-chilkuri`.
 
-```bash
-git init
-git add .
-git commit -m "Portfolio site"
-git branch -M main
-git remote add origin https://github.com/Ganeshchilkuri/portfolio.git
-git push -u origin main
-```
-
-1. In Vercel, choose **Add New → Project** and import the repository.
-2. Keep the detected settings.
-3. Add the environment variables you want under **Environment Variables**.
-4. Select **Deploy**.
-
-Every push to `main` then deploys automatically.
-
-### From this computer
+**From this computer:**
 
 ```bash
 npx vercel          # preview deployment
 npx vercel --prod   # production deployment
 ```
+
+**Automatically from GitHub:** connect the repository once. In Vercel, open the project, go to **Settings → Git**, and connect `Ganeshchilkuri/JavaDevPortfolio`. After that, every push to `main` deploys to production.
 
 ## How the 3D globe behaves
 
